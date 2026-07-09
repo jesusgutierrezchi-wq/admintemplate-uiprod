@@ -1,0 +1,10 @@
+<mat-menu #menu="matMenu">
+  @for (item of items(); track item.action) {
+    <button mat-menu-item type="button" (click)="itemSelected.emit(item.action)">
+      @if (item.icon) {
+        <span class="material-icons align-middle text-lg leading-none">{{ item.icon }}</span>
+      }
+      <span class="ml-2" [class.text-red-600]="item.danger">{{ item.label }}</span>
+    </button>
+  }
+</mat-menu>

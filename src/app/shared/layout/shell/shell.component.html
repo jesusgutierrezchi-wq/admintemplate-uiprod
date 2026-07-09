@@ -1,0 +1,28 @@
+<div class="flex min-h-screen bg-slate-50 dark:bg-slate-950">
+  @if (mobileOpen()) {
+    <!-- Decorative backdrop: aria-hidden + non-focusable, so it's a mouse-only shortcut.
+         Keyboard users already have the hamburger toggle and nav-link activation to close it. -->
+    <div
+      class="fixed inset-0 z-30 bg-slate-950/50 lg:hidden"
+      aria-hidden="true"
+      (click)="closeMobile()"
+    ></div>
+  }
+
+  <app-sidebar
+    [collapsed]="collapsed()"
+    [mobileOpen]="mobileOpen()"
+    (collapseToggle)="toggleCollapsed()"
+    (linkActivated)="closeMobile()"
+  />
+
+  <div class="flex min-w-0 flex-1 flex-col">
+    <app-navbar (menuToggle)="toggleMobile()" />
+
+    <main class="flex-1 p-4 sm:p-6 lg:p-8">
+      <router-outlet />
+    </main>
+
+    <app-footer />
+  </div>
+</div>

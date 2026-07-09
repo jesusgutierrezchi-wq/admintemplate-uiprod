@@ -1,0 +1,31 @@
+<nav aria-label="Breadcrumb">
+  <ol class="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
+    <li>
+      <a
+        routerLink="/dashboard"
+        class="flex items-center rounded p-0.5 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:hover:text-slate-100"
+      >
+        <span class="material-icons text-base leading-none">home</span>
+        <span class="sr-only">Dashboard</span>
+      </a>
+    </li>
+    @for (item of items(); track item.url; let isLast = $last) {
+      <li class="flex items-center gap-1.5">
+        <span class="material-icons text-base leading-none text-slate-300 dark:text-slate-600"
+          >chevron_right</span
+        >
+        @if (!isLast) {
+          <a
+            [routerLink]="item.url"
+            class="rounded px-0.5 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:hover:text-slate-100"
+            >{{ item.label }}</a
+          >
+        } @else {
+          <span class="px-0.5 font-medium text-slate-900 dark:text-slate-100" aria-current="page">{{
+            item.label
+          }}</span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

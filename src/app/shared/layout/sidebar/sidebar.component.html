@@ -1,0 +1,75 @@
+<aside [class]="asideClasses()">
+  <div class="flex h-16 shrink-0 items-center gap-2 border-b border-slate-800 px-4">
+    <span
+      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-sm font-bold text-blue-600"
+      >AT</span
+    >
+    <span class="truncate text-base font-semibold text-white" [class.lg:hidden]="collapsed()"
+      >Admin Template</span
+    >
+    <button
+      type="button"
+      (click)="collapseToggle.emit()"
+      class="ml-auto hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-white/10 hover:text-white lg:flex"
+      [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+    >
+      <span class="material-icons text-lg leading-none">{{
+        collapsed() ? 'chevron_right' : 'chevron_left'
+      }}</span>
+    </button>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-2 py-4" aria-label="Primary">
+    <ul class="flex flex-col gap-1">
+      @for (item of navItems; track item.label) {
+        <li>
+          @if (!item.children) {
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="bg-blue-600 text-white font-semibold"
+              [routerLinkActiveOptions]="{ exact: false }"
+              (click)="linkActivated.emit()"
+              class="group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              <span class="material-icons shrink-0 text-xl leading-none">{{ item.icon }}</span>
+              <span class="truncate" [class.lg:hidden]="collapsed()">{{ item.label }}</span>
+            </a>
+          } @else {
+            <button
+              type="button"
+              (click)="toggleSubmenu(item)"
+              class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+              [attr.aria-expanded]="isExpanded(item)"
+            >
+              <span class="material-icons shrink-0 text-xl leading-none">{{ item.icon }}</span>
+              <span class="flex-1 truncate text-left" [class.lg:hidden]="collapsed()">{{
+                item.label
+              }}</span>
+              <span
+                class="material-icons shrink-0 text-lg leading-none transition-transform"
+                [class.lg:hidden]="collapsed()"
+                [class.rotate-90]="isExpanded(item)"
+                >chevron_right</span
+              >
+            </button>
+            @if (isExpanded(item)) {
+              <ul class="mt-1 flex flex-col gap-1 pl-8" [class.lg:hidden]="collapsed()">
+                @for (child of item.children; track child.label) {
+                  <li>
+                    <a
+                      [routerLink]="child.route"
+                      routerLinkActive="bg-blue-600 text-white font-semibold"
+                      (click)="linkActivated.emit()"
+                      class="flex items-center rounded-lg px-3 py-1.5 text-sm text-slate-300 hover:bg-white/10 hover:text-white"
+                      >{{ child.label }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            }
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+</aside>

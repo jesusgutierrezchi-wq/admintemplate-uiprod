@@ -1,0 +1,97 @@
+<div class="relative">
+  <svg
+    [attr.viewBox]="viewBox"
+    class="h-auto w-full"
+    preserveAspectRatio="xMidYMid meet"
+    role="img"
+    aria-label="Revenue overview, last 8 months"
+  >
+    @for (line of gridlines; track line.value) {
+      <line
+        [attr.x1]="plotLeft"
+        [attr.x2]="plotRight"
+        [attr.y1]="line.y"
+        [attr.y2]="line.y"
+        class="stroke-slate-200 dark:stroke-slate-800"
+        stroke-width="1"
+      />
+      <text
+        [attr.x]="plotLeft - 8"
+        [attr.y]="line.y"
+        text-anchor="end"
+        dominant-baseline="middle"
+        class="fill-slate-400 text-[10px] dark:fill-slate-500"
+      >
+        {{ line.label }}
+      </text>
+    }
+
+    @for (bar of bars; track bar.month; let i = $index) {
+      <rect
+        [attr.x]="bar.x"
+        [attr.y]="bar.y"
+        [attr.width]="barWidth"
+        [attr.height]="bar.height"
+        rx="4"
+        ry="4"
+        class="fill-blue-600 transition-opacity"
+        [class.opacity-60]="hoveredIndex() !== null && hoveredIndex() !== i"
+      />
+      <rect
+        [attr.x]="bar.x"
+        [attr.y]="baselineY - 4"
+        [attr.width]="barWidth"
+        height="4"
+        class="fill-blue-600 transition-opacity"
+        [class.opacity-60]="hoveredIndex() !== null && hoveredIndex() !== i"
+      />
+
+      @if (i === lastIndex) {
+        <text
+          [attr.x]="bar.centerX"
+          [attr.y]="bar.y - 8"
+          text-anchor="middle"
+          class="fill-slate-900 text-[11px] font-semibold dark:fill-slate-100"
+        >
+          {{ bar.value }}
+        </text>
+      }
+
+      <text
+        [attr.x]="bar.centerX"
+        [attr.y]="baselineY + 16"
+        text-anchor="middle"
+        class="fill-slate-500 text-[10px] dark:fill-slate-400"
+      >
+        {{ bar.month }}
+      </text>
+
+      <rect
+        [attr.x]="bar.x - 6"
+        y="10"
+        [attr.width]="barWidth + 12"
+        [attr.height]="baselineY - 10"
+        fill="transparent"
+        tabindex="0"
+        role="img"
+        [attr.aria-label]="bar.ariaLabel"
+        class="cursor-pointer outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        (mouseenter)="hoveredIndex.set(i)"
+        (mouseleave)="hoveredIndex.set(null)"
+        (focus)="hoveredIndex.set(i)"
+        (blur)="hoveredIndex.set(null)"
+      />
+    }
+  </svg>
+
+  @if (tooltip(); as tip) {
+    <div
+      class="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-lg bg-slate-900 px-2.5 py-1.5 text-xs whitespace-nowrap text-white shadow-lg dark:bg-slate-700"
+      [style.left.%]="tip.leftPercent"
+      [style.top.%]="tip.topPercent"
+    >
+      <span class="font-semibold">{{ tip.value }}</span>
+      <span class="ml-1 text-slate-300">{{ tip.month }}</span>
+    </div>
+  }
+</div>

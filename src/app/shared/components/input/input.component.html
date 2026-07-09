@@ -1,0 +1,28 @@
+@if (label()) {
+  <app-label [for]="inputId" [required]="required()">{{ label() }}</app-label>
+}
+
+<input
+  [id]="inputId"
+  [type]="type()"
+  [placeholder]="placeholder()"
+  [autocomplete]="autocomplete()"
+  [disabled]="disabled()"
+  [required]="required()"
+  [value]="value()"
+  [class]="fieldClasses()"
+  [attr.aria-invalid]="errorMessage() ? true : null"
+  [attr.aria-describedby]="errorMessage() ? inputId + '-error' : hint() ? inputId + '-hint' : null"
+  (input)="handleInput($any($event.target).value)"
+  (blur)="handleBlur()"
+/>
+
+@if (errorMessage()) {
+  <p [id]="inputId + '-error'" class="mt-1.5 text-sm text-red-600 dark:text-red-400">
+    {{ errorMessage() }}
+  </p>
+} @else if (hint()) {
+  <p [id]="inputId + '-hint'" class="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+    {{ hint() }}
+  </p>
+}

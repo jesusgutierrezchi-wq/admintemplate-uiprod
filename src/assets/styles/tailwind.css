@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode so the toggle in the navbar (persisted to localStorage)
+   controls Tailwind's `dark:` variants independently of OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+  }
+}

@@ -1,0 +1,50 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <app-input
+      label="Client name"
+      formControlName="name"
+      [required]="true"
+      [errorMessage]="fieldError('name')"
+    />
+    <app-input
+      label="Contact name"
+      formControlName="contactName"
+      [required]="true"
+      [errorMessage]="fieldError('contactName')"
+    />
+    <app-input
+      label="Email"
+      type="email"
+      formControlName="email"
+      autocomplete="email"
+      [required]="true"
+      [errorMessage]="fieldError('email')"
+    />
+    <app-input
+      label="Phone"
+      type="tel"
+      formControlName="phone"
+      [required]="true"
+      [errorMessage]="fieldError('phone')"
+    />
+    <app-select
+      label="Industry"
+      formControlName="industry"
+      placeholder="Select an industry"
+      [options]="industryOptions"
+      [required]="true"
+      [errorMessage]="fieldError('industry')"
+    />
+    <app-select
+      label="Status"
+      formControlName="status"
+      [options]="statusOptions"
+      [required]="true"
+    />
+  </div>
+
+  <div class="mt-2 flex items-center justify-end gap-3">
+    <app-button type="button" variant="outline" (click)="cancelled.emit()">Cancel</app-button>
+    <app-button type="submit">Create Client</app-button>
+  </div>
+</form>

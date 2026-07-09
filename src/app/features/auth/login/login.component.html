@@ -1,0 +1,57 @@
+<div class="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+  <div class="w-full max-w-sm">
+    <div class="mb-6 flex flex-col items-center gap-2">
+      <span
+        class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-base font-bold text-white"
+        >AT</span
+      >
+      <h1 class="text-xl font-semibold text-slate-900 dark:text-slate-100">
+        Admin Template UI Pro
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Sign in to continue</p>
+    </div>
+
+    <app-card>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+        @if (loginError()) {
+          <div
+            role="alert"
+            class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300"
+          >
+            {{ loginError() }}
+          </div>
+        }
+
+        <div>
+          <app-input
+            label="Email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="you@company.com"
+            [required]="true"
+            [errorMessage]="emailError"
+          />
+        </div>
+
+        <div>
+          <app-input
+            label="Password"
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            [required]="true"
+            [errorMessage]="passwordError"
+          />
+        </div>
+
+        <div class="flex items-center justify-between">
+          <app-checkbox label="Remember me" formControlName="rememberMe" />
+        </div>
+
+        <app-button type="submit" [loading]="submitting()" [fullWidth]="true">Sign in</app-button>
+      </form>
+    </app-card>
+  </div>
+</div>

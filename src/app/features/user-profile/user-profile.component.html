@@ -1,0 +1,132 @@
+<div class="flex flex-col gap-6">
+  <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">User Profile</h1>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <app-card class="lg:col-span-1">
+      <div class="flex flex-col items-center text-center">
+        <span
+          class="flex h-20 w-20 items-center justify-center rounded-full bg-blue-600 text-2xl font-semibold text-white"
+          >{{ initials() }}</span
+        >
+        <h2 class="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">
+          {{ currentUser()?.displayName ?? 'Guest' }}
+        </h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">{{ profile.jobTitle }}</p>
+        <app-badge variant="info" class="mt-2">{{ roleLabel() }}</app-badge>
+      </div>
+
+      <app-separator class="my-5" />
+
+      <dl class="flex flex-col gap-3 text-sm">
+        <div class="flex items-center gap-3">
+          <span class="material-icons text-lg leading-none text-slate-400">mail</span>
+          <span class="text-slate-700 dark:text-slate-300">{{ currentUser()?.email }}</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-icons text-lg leading-none text-slate-400">phone</span>
+          <span class="text-slate-700 dark:text-slate-300">{{ profile.phone }}</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-icons text-lg leading-none text-slate-400">location_on</span>
+          <span class="text-slate-700 dark:text-slate-300">{{ profile.location }}</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-icons text-lg leading-none text-slate-400">calendar_today</span>
+          <span class="text-slate-700 dark:text-slate-300"
+            >Member since {{ profile.memberSince }}</span
+          >
+        </div>
+      </dl>
+    </app-card>
+
+    <app-card class="lg:col-span-2">
+      <app-tabs [tabs]="tabs" [(activeId)]="activeTabId" />
+
+      <div class="pt-5">
+        @if (activeTabId() === 'personal') {
+          <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            @for (field of personalInfo; track field.label) {
+              <div class="flex items-start gap-3">
+                <span class="material-icons mt-0.5 text-lg leading-none text-slate-400">{{
+                  field.icon
+                }}</span>
+                <div>
+                  <dt class="text-xs text-slate-500 dark:text-slate-400">{{ field.label }}</dt>
+                  <dd class="text-sm font-medium text-slate-900 dark:text-slate-100">
+                    {{ field.value }}
+                  </dd>
+                </div>
+              </div>
+            }
+          </dl>
+        } @else if (activeTabId() === 'security') {
+          <div class="flex flex-col gap-5">
+            <div
+              class="flex items-center justify-between rounded-lg border border-slate-200 p-4 dark:border-slate-800"
+            >
+              <div>
+                <p class="text-sm font-medium text-slate-900 dark:text-slate-100">
+                  Two-factor authentication
+                </p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                  Adds an extra layer of security to your account.
+                </p>
+              </div>
+              <app-badge variant="success">Enabled</app-badge>
+            </div>
+
+            <div>
+              <h3 class="mb-3 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                Active sessions
+              </h3>
+              <ul class="flex flex-col gap-3">
+                @for (session of securitySessions; track session.device) {
+                  <li
+                    class="flex items-center justify-between rounded-lg border border-slate-200 p-3 dark:border-slate-800"
+                  >
+                    <div class="flex items-center gap-3">
+                      <span class="material-icons text-lg leading-none text-slate-400"
+                        >devices</span
+                      >
+                      <div>
+                        <p class="text-sm font-medium text-slate-900 dark:text-slate-100">
+                          {{ session.device }}
+                        </p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                          {{ session.location }}
+                        </p>
+                      </div>
+                    </div>
+                    @if (session.current) {
+                      <app-badge variant="success">{{ session.lastActive }}</app-badge>
+                    } @else {
+                      <span class="text-xs text-slate-500 dark:text-slate-400">{{
+                        session.lastActive
+                      }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+        } @else {
+          <ul class="flex flex-col gap-4">
+            @for (entry of activityFeed; track entry.description) {
+              <li class="flex items-start gap-3">
+                <span
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400"
+                >
+                  <span class="material-icons text-base leading-none">{{ entry.icon }}</span>
+                </span>
+                <div>
+                  <p class="text-sm text-slate-700 dark:text-slate-300">{{ entry.description }}</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">{{ entry.timestamp }}</p>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </app-card>
+  </div>
+</div>

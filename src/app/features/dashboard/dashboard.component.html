@@ -1,0 +1,55 @@
+<div class="flex flex-col gap-6">
+  <h1 class="text-2xl font-semibold text-slate-900 dark:text-slate-100">Dashboard</h1>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <app-stat-card
+      label="Total clients"
+      [value]="totalClients().toString()"
+      icon="group"
+      [trendValue]="newClientsTrend().value"
+      [trendDirection]="newClientsTrend().direction"
+    />
+    <app-stat-card
+      label="Active clients"
+      [value]="activeClients().toString()"
+      icon="check_circle"
+      [trendValue]="activeSharePercent()"
+      trendDirection="neutral"
+    />
+    <app-stat-card
+      label="Monthly revenue"
+      [value]="revenueTrend.value"
+      icon="payments"
+      [trendValue]="revenueTrend.percent"
+      [trendDirection]="revenueTrend.direction"
+    />
+    <app-stat-card
+      label="System uptime"
+      value="99.98%"
+      icon="verified_user"
+      trendValue="Last 90 days"
+      trendDirection="neutral"
+    />
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <app-card title="Revenue Overview" subtitle="Last 8 months" class="lg:col-span-2">
+      <app-revenue-chart />
+    </app-card>
+
+    <app-card title="Recent Clients">
+      <div cardActions>
+        <a
+          routerLink="/clients"
+          class="text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400"
+          >View all</a
+        >
+      </div>
+      <app-table
+        [columns]="recentColumns"
+        [rows]="recentClients()"
+        emptyMessage="No clients yet."
+      />
+    </app-card>
+  </div>
+</div>
